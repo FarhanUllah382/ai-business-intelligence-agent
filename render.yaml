@@ -1,0 +1,28 @@
+services:
+  # Backend API
+  - type: web
+    name: ai-intelligence-agent-api
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: APP_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: https://ai-intelligence-agent.onrender.com
+
+  # Frontend
+  - type: web
+    name: ai-intelligence-agent
+    env: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://ai-intelligence-agent-api.onrender.com
